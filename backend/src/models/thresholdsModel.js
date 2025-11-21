@@ -1,58 +1,40 @@
-import { supabase } from "../config/supabaseClient.js";
-
-const TABLE = "threshold_settings";
-
-function normalize(row) {
-  if (!row) return row;
-  return {
-    ...row,
-    value: row.value === null ? null : Number(row.value),
-  };
-}
+// backend/src/models/thresholdsModel.js
+import { supabase } from '../config/supabaseClient.js';
 
 export const ThresholdsModel = {
-  async list() {
+  // Ambil semua data
+  async getAll() {
     const { data, error } = await supabase
-      .from(TABLE)
-      .select("id, value, note, created_at")
-      .order("created_at", { ascending: false })
-      .limit(100);
-
+      .from('threshold_settings')
+      .select('*')
+      .order('created_at', { ascending: false });
+    
     if (error) throw error;
-    return data.map(normalize);
+    return data;
   },
 
-  async latest() {
+  // Ambil data terbaru
+  async getLatest() {
     const { data, error } = await supabase
-      .from(TABLE)
-      .select("id, value, note, created_at")
-      .order("created_at", { ascending: false })
+      .from('threshold_settings')
+      .select('*')
+      .order('created_at', { ascending: false })
       .limit(1)
-      .maybeSingle();
-
-    if (error) throw error;
-    return normalize(data);
+      .single();
+    
+    if (error && error.code !== 'PGRST116') throw error; // PGRST116 = Data tidak ditemukan (aman)
+    return data;
   },
 
-  async create(payload) {
-    const { value, note } = payload;
-
-    if (typeof value !== "number") {
-      throw new Error("value must be a number");
-    }
-
-    const row = {
-      value,
-      note: note?.slice(0, 180) ?? null,
-    };
-
+  // Simpan data baru
+  async create({ value, note }) {
     const { data, error } = await supabase
-      .from(TABLE)
-      .insert(row)
-      .select("id, value, note, created_at")
+      .from('threshold_settings')
+      .insert([{ value, note }])
+      .select()
       .single();
 
     if (error) throw error;
-    return normalize(data);
-  },
+    return data;
+  }
 };

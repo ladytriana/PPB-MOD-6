@@ -13,12 +13,14 @@ function normalize(row) {
 }
 
 export const ReadingsModel = {
-  async list() {
+  // PERBAIKAN: Terima parameter limit dan offset
+  async list(limit, offset) {
     const { data, error } = await supabase
       .from(TABLE)
       .select("id, temperature, threshold_value, recorded_at")
       .order("recorded_at", { ascending: false })
-      .limit(100);
+      // Gunakan range untuk pagination (dari index sekian ke sekian)
+      .range(offset, offset + limit - 1);
 
     if (error) throw error;
     return data.map(normalize);
