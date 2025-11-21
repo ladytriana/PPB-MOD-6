@@ -1,0 +1,48 @@
+{
+  "expo": {
+    "name": "IOTWatch",
+    "slug": "iotwatch-slug",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSLocalNetworkUsageDescription": "This app needs local network access to connect to your development server."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "edgeToEdgeEnabled": true
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "backendUrl": "http://192.168.1.63:5000",
+      "mqtt": {
+        "brokerUrl": "wss://broker.hivemq.com:8884/mqtt",
+        "topic": "ppb/kel15/iot/temperature"
+      },
+     
+      "supabase": {
+        "url": "https://hlbacqrmfosmngwrscxw.supabase.co", 
+        "anonKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhsYmFjcXJtZm9zbW5nd3JzY3h3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjI0MzY2MDUsImV4cCI6MjA3ODAxMjYwNX0.4XabKfQ3aduRsFBP4y2mCEcO38c95j3mTob_VWpv3MA"
+      }
+    
+    },
+    "plugins": [
+      "expo-font"
+    ]
+  }
+}
